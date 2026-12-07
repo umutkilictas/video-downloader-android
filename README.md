@@ -4,7 +4,7 @@ Herkese açık ve izin verilen medya bağlantılarından **Paylaş** menüsü, *
 
 ---
 
-## İndirme & Kurulum (Son Kullanıcılar İçin)
+## İndirme & Kurulum
 
 👉 **[En Güncel Sürümü İndir (GitHub Releases)](https://github.com/umutkilictas/video-downloader-android/releases/latest)** · [Tüm Sürümler](https://github.com/umutkilictas/video-downloader-android/releases)
 
