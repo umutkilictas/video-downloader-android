@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_padding_h">24dp</dimen>
+    <dimen name="page_padding_top">20dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="preview_box_size">264dp</dimen>
+    <dimen name="format_list_max_height">320dp</dimen>
+    <dimen name="content_horizontal_inset">0dp</dimen>
+</resources>

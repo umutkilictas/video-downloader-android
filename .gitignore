@@ -1,0 +1,26 @@
+# Local & IDE configs
+android/local.properties
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
+
+# Gradle & Kotlin build caches
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+
+# Env files
+.env
+.env.*
+
+# Release binaries & signing keys (distribute APKs via GitHub Releases)
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+SHA256SUMS.txt

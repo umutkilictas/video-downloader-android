@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#F4F5F7</color>
+    <color name="brand_primary_dark">#E2E5EB</color>
+    <color name="brand_primary_container">#232730</color>
+    <color name="brand_accent">#22C55E</color>
+    <color name="surface_bg">#0B0C0E</color>
+    <color name="surface_card">#15171B</color>
+    <color name="surface_subtle">#1E2128</color>
+    <color name="text_primary">#F4F5F7</color>
+    <color name="text_secondary">#8E95A3</color>
+    <color name="card_stroke">#232730</color>
+    <color name="scrim_dark">#B3000000</color>
+    <color name="error_red">#F87171</color>
+    <color name="whatsapp_green">#22C55E</color>
+    <color name="whatsapp_green_dark">#22C55E</color>
+    <color name="whatsapp_green_container">#10261A</color>
+</resources>
