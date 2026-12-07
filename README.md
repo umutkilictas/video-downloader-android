@@ -4,6 +4,48 @@ Herkese açık ve izin verilen medya bağlantılarından **Paylaş** menüsü, *
 
 ---
 
+## İndirme & Kurulum (Son Kullanıcılar İçin)
+
+👉 **[En Güncel Sürümü İndir (GitHub Releases)](https://github.com/umutkilictas/video-downloader-android/releases/latest)** · [Tüm Sürümler](https://github.com/umutkilictas/video-downloader-android/releases)
+
+1. Yukarıdaki bağlantıdan en güncel sürümün altındaki **Assets** (Varlıklar) bölümünü açın.
+2. Cihazınıza uygun dosyayı indirin:
+
+| Dosya Adı | Hangi Cihazlar İçin? |
+| :--- | :--- |
+| **`VideoIndirici-vX.Y.Z-arm64-v8a.apk`** | **Android telefon ve tabletler (Önerilen)** — Günümüzdeki tüm modern Android cihazlar |
+| `VideoIndirici-vX.Y.Z-x86_64.apk` | **PC emülatörleri** — Android Studio Emülatörü, x86_64 tabanlı Chromebook vb. |
+| `SHA256SUMS.txt` | *(İsteğe bağlı)* İndirilen APK dosyasının bütünlüğünü doğrulama dosyası |
+
+3. İndirilen `.apk` dosyasına dokunun. Android'in standart **"Bilinmeyen kaynaklardan uygulama yükleme"** iznini onaylayıp **Yükle** deyin. *(Uygulama Google Play yerine doğrudan GitHub Releases üzerinden açık kaynak olarak dağıtıldığı için bu uyarı normaldir; tüm sürümler GitHub Actions ile doğrudan bu kaynak koddan şeffaf biçimde derlenir.)*
+4. İlk açılışta **Bildirim İzni**'ni onaylayın (arka plan indirme ilerleme çubuğu için gereklidir).
+5. **Motor & Uygulama Güncelleme:** Sağ üstteki yenileme simgesi cihaz içi `yt-dlp` motorunu günceller; yeni bir uygulama sürümü çıktığında Releases sayfasından yeni APK'yı indirip mevcut kurulumun üzerine yükleyebilirsiniz.
+
+<details>
+<summary>İsteğe bağlı: SHA-256 doğrulaması</summary>
+
+Aynı sürümde paylaşılan `SHA256SUMS.txt` dosyası ile indirdiğiniz APK'nın değişmediğini doğrulayabilirsiniz:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+</details>
+
+---
+
+## Nasıl Kullanılır?
+- **Paylaş Menüsü:** Herhangi bir uygulamada **Paylaş → Video İndir** seçin, kaliteyi belirleyip **İndir ve Galeriye Kaydet**'e dokunun.
+- **Hızlı Ayarlar Karesi:** Bildirim panelini iki kez aşağı çekip **Düzenle** menüsünden **Video İndir** karesini ekleyin; bağlantı kopyaladıktan sonra bu kareye basarak doğrudan indirme penceresini açın.
+- **Sticker Stüdyosu:** Üst çubuktan **Sticker Stüdyosu** sekmesine geçip galeriden veya indirilenlerden video seçerek `0.5–10 sn` klip veya hareketli WebP paketi oluşturun.
+
+### Galeri Klasörleri
+- Videolar: **`DCIM/VideoIndirici`**
+- Sesli sticker klipleri: **`DCIM/WhatsAppStickers`**
+- Ses dosyaları (`MP3` / `M4A`): **`Music/VideoIndirici`**
+
+---
+
 ## Özellikler
 - **Sunucusuz Yerel Motor (`android/`):** `youtubedl-android` (`yt-dlp` + `FFmpeg`) motorunu tamamen cihaz içinde çalıştırır; harici sunucu veya üyelik gerektirmez.
 - **Paylaş Menüsü & Hızlı Ayarlar Karesi:** Desteklenen herkese açık medya sayfalarından tek dokunuşla kalite seçimi (En Yüksek MP4, 1080p, 720p, 480p, 360p, MP3, M4A).
@@ -26,27 +68,7 @@ Ayrıntılar için [PRIVACY.md](PRIVACY.md) dosyasına bakın.
 
 ---
 
-## Kurulum & Kaynaktan Derleme
-
-### Hazır APK Kurulumu (GitHub Releases)
-1. [GitHub Releases](https://github.com/umutkilictas/video-downloader-android/releases) sayfasından cihaz mimarinize uygun imzalı APK dosyasını indirin (modern Android telefonlar için **`VideoIndirici-vX.Y.Z-arm64-v8a.apk`**).
-2. İsteğe bağlı olarak aynı sürümde paylaşılan `SHA256SUMS.txt` dosyası ile APK bütünlüğünü doğrulayın:
-   ```bash
-   sha256sum -c SHA256SUMS.txt --ignore-missing
-   ```
-3. APK dosyasını cihazınıza kurun ve ilk açılışta bildirim iznini onaylayın (arka plan indirme ilerleme çubuğu için).
-
-### Nasıl Kullanılır?
-- **Paylaş Menüsü:** Herhangi bir uygulamada **Paylaş → Video İndir** seçin, kaliteyi belirleyip **İndir ve Galeriye Kaydet**'e dokunun.
-- **Hızlı Ayarlar Karesi:** Bildirim panelini iki kez aşağı çekip **Düzenle** menüsünden **Video İndir** karesini ekleyin; bağlantı kopyaladıktan sonra bu kareye basarak doğrudan indirme penceresini açın.
-- **Sticker Stüdyosu:** Üst çubuktan **Sticker Stüdyosu** sekmesine geçip galeriden veya indirilenlerden video seçerek `0.5–10 sn` klip veya hareketli WebP paketi oluşturun.
-
-### Galeri Klasörleri
-- Videolar: **`DCIM/VideoIndirici`**
-- Sesli sticker klipleri: **`DCIM/WhatsAppStickers`**
-- Ses dosyaları (`MP3` / `M4A`): **`Music/VideoIndirici`**
-
-### Kaynaktan Derleme (Geliştiriciler İçin)
+## Kaynaktan Derleme (Geliştiriciler İçin)
 - Gereksinimler: **JDK 17+** (CI'da JDK 21) ve **Android SDK** (`android/local.properties` içinde `sdk.dir` tanımlı olmalı).
 ```bash
 cd android
