@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+        type: string
 
 permissions:
   contents: write
@@ -15,6 +22,15 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "release_tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Verify signing secrets
         env:
@@ -59,9 +75,10 @@ jobs:
 
       - name: Package release APKs and SHA-256 checksums
         run: |
+          ls -la android/app/build/outputs/apk/release/
           mkdir -p release-assets
-          cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk "release-assets/VideoIndirici-${GITHUB_REF_NAME}-arm64-v8a.apk"
-          cp android/app/build/outputs/apk/release/app-x86_64-release.apk "release-assets/VideoIndirici-${GITHUB_REF_NAME}-x86_64.apk"
+          cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk "release-assets/VideoIndirici-${{ steps.meta.outputs.release_tag }}-arm64-v8a.apk"
+          cp android/app/build/outputs/apk/release/app-x86_64-release.apk "release-assets/VideoIndirici-${{ steps.meta.outputs.release_tag }}-x86_64.apk"
           (cd release-assets && sha256sum *.apk > SHA256SUMS.txt)
 
       - name: Clean up temporary keystore
@@ -71,11 +88,13 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.meta.outputs.release_tag }}
+          name: Video İndirici ${{ steps.meta.outputs.release_tag }}
           files: |
             release-assets/*.apk
             release-assets/SHA256SUMS.txt
           body: |
-            ## Video İndirici ${{ github.ref_name }}
+            ## Video İndirici ${{ steps.meta.outputs.release_tag }}
 
             - **arm64-v8a** (modern Android cihazlar için önerilen) ve **x86_64** APK dosyaları eklidir.
             - Bütünlük doğrulaması için `SHA256SUMS.txt` dosyasını kullanabilirsiniz.
